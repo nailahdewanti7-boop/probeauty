@@ -1,0 +1,11 @@
+{
+    "installCommand": "echo skip",
+    "buildCommand": "mkdir -p vercel-static && (cp -R public/build public/images public/video vercel-static/ || true)",
+    "outputDirectory": "vercel-static",
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "probeauty-production.up.railway.app"
+        }
+    ]
+}
