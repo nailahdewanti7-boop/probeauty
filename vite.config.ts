@@ -23,10 +23,14 @@ export default defineConfig({
         babel({
             presets: [reactCompilerPreset()],
         }),
-        tailwindcss(),
-        wayfinder({
-            formVariants: true,
-        }),
+                tailwindcss(),
+        ...(process.env.VERCEL
+            ? []
+            : [
+                  wayfinder({
+                      formVariants: true,
+                  }),
+              ]),
     ]),
     server: {
         watch: {
