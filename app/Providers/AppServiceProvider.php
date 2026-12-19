@@ -23,13 +23,15 @@ class AppServiceProvider extends ServiceProvider
      * Bootstrap any application services.
      */
     public function boot(): void
-{
-    $this->configureDefaults();
+    {
+        $this->configureDefaults();
 
-    if (config('app.env') === 'production') {
-        URL::forceScheme('https');
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceRootUrl(config('app.url'));
+            URL::forceScheme('https');
+        }
     }
-}
+
     /**
      * Configure default behaviors for production-ready applications.
      */
